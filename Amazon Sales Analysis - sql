@@ -1,0 +1,60 @@
+select * from amazon.customers;
+USE AMAZON;
+
+alter table amazon.orders
+add constraint fk_orders_customerID
+foreign key (customerID)
+references customers (customerID)
+on delete restrict
+on update cascade;
+
+ALTER TABLE amazon.reviews
+ADD CONSTRAINT fk_reviews_productID
+FOREIGN KEY (productID)
+REFERENCES products (productID)
+ON DELETE RESTRICT
+ON UPDATE CASCADE;
+
+ALTER TABLE amazon.products 
+ADD CONSTRAINT fk_reviews_supplierID
+FOREIGN KEY (supplierID)
+REFERENCES suppliers (supplierID)
+ON DELETE RESTRICT
+ON UPDATE CASCADE;
+
+ALTER TABLE amazon.order_details
+ADD CONSTRAINT fk_orderdetails_ProductID
+FOREIGN KEY (ProductID)
+REFERENCES amazon.products (ProductID)
+ON DELETE RESTRICT
+ON UPDATE CASCADE;
+
+
+ALTER TABLE amazon.order_details
+ADD CONSTRAINT fk_orderdetails_ProductID
+FOREIGN KEY (ProductID)
+REFERENCES amazon.products (ProductID)
+ON DELETE RESTRICT
+ON UPDATE CASCADE;
+
+
+select * from amazon.customers where city="oscarland";
+select * from  amazon.products where Category ="apple";
+
+
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY,
+    Name VARCHAR(100) UNIQUE,
+    Age INT NOT NULL CHECK (Age > 18)
+    
+);
+
+select*from amazon.products;
+insert into amazon.products values(43,"rule fruit","fruits","sub fruit",90,987,65);
+insert into amazon.products values(43,"rule fruit","fruits","sub fruit",90,987,65);
+insert into amazon.products values(43,"rule fruit","fruits","sub fruit",90,987,65);
+
+
+
+
+
